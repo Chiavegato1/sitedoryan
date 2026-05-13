@@ -1,0 +1,307 @@
+/* =========================================
+   1. RESET E FUNDO GERAL
+   ========================================= */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Georgia', serif;
+    
+    /* Degradê profundo com "efeito lanterna" no centro */
+    background: radial-gradient(circle at center, 
+        #2b1b3d 0%, 
+        #1a1631 40%, 
+        #0f0c29 80%, 
+        #050510 100%);
+    
+    /* Camada de textura (Ruído sutil) */
+    background-attachment: fixed;
+    position: relative;
+    color: #f0f0f0;
+    overflow-x: hidden;
+}
+
+/* Criando um efeito de textura por cima do fundo */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    /* Textura de grão sutil */
+    background-image: url('https://www.transparenttextures.com/patterns/stardust.png');
+    opacity: 0.3; /* Deixa bem suave */
+    pointer-events: none; /* Não interfere nos cliques */
+    z-index: -1;
+    animation: pulsarFundo 8s ease-in-out infinite;
+}
+@keyframes pulsarFundo {
+    0% { filter: brightness(1); }
+    50% { filter: brightness(1.1); }
+    100% { filter: brightness(1); }
+}
+
+/* =========================================
+   2. TELA DE ENTRADA (OVERLAY) - NOITE ESTRELADA
+   ========================================= */
+#overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: 5000; 
+    color: #ffce00; 
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: #0f0c29; 
+    background-image: 
+        radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 3px),
+        radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 2px),
+        radial-gradient(white, rgba(255,255,255,.1) 2px, transparent 3px),
+        radial-gradient(circle at center, rgba(94, 53, 177, 0.3) 0%, transparent 70%);
+    background-size: 550px 550px, 350px 350px, 250px 250px, 100% 100%;
+    background-position: 0 0, 40px 60px, 130px 270px, 0 0;
+}
+
+#overlay button {
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    border: 2px solid #ffce00;
+    border-radius: 5px;
+    background: transparent;
+    color: #ffce00;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 20px;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 10px rgba(255, 206, 0, 0.3);
+}
+
+#overlay button:hover {
+    background: #ffce00;
+    color: #0f0c29;
+    box-shadow: 0 0 20px #ffce00;
+}
+
+/* =========================================
+   3. ELEMENTOS FLUTUANTES (CHUVA)
+   ========================================= */
+.chuva {
+    position: fixed;
+    top: 0;
+    width: 150px;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 1000;
+    overflow: hidden;
+}
+#chuva-esquerda { left: 0; }
+#chuva-direita { right: 0; }
+
+.coracao {
+    position: absolute;
+    top: -50px;
+    font-size: 20px;
+    user-select: none;
+    animation: cair linear forwards;
+}
+
+@keyframes cair {
+    to { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+
+/* =========================================
+   4. CABEÇALHO E CONTEÚDO CENTRAL
+   ========================================= */
+.cabecalho {
+    background: linear-gradient(to top, rgba(15, 12, 41, 0.9), transparent), 
+                url(https://vistapointe.net/images/coraline-4.jpg); 
+    background-size: cover;
+    background-position: center;
+    min-height: 400px; 
+    padding: 40px 20px;
+    border-radius: 0 0 50px 50px; 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.container-centro {
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+    padding: 20px;
+    position: relative;
+    z-index: 10;
+}
+
+/* =========================================
+   5. FOTOS EM LOOP (CARROSSEL)
+   ========================================= */
+.ryanmepaga {
+    position: relative;
+    width: 100%;
+    max-width: 350px;
+    height: 450px;
+    margin: 0 auto;
+}
+
+.foto-loop {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    object-fit: cover;
+    border-radius: 15px;
+    border: 4px solid #1a1a1a;
+    opacity: 0;
+    transition: opacity 1.5s ease-in-out;
+}
+
+.foto-loop.ativa { opacity: 1; z-index: 5; }
+
+/* =========================================
+   6. VINIL E SPOTIFY (FIXADOS)
+   ========================================= */
+.vinil-isolado { position: fixed; top: 20px; left: 20px; z-index: 2000; }
+
+.disco-fundo {
+    width: 120px; height: 120px;
+    background: #000;
+    border-radius: 50%;
+    border: 3px solid #1a1a1a;
+    background-image: repeating-radial-gradient(circle, #000 0%, #000 2%, #111 3%);
+    display: flex; align-items: center; justify-content: center;
+}
+
+.centro-do-disco {
+    width: 40px; height: 40px;
+    background: #5e35b1;
+    border-radius: 50%;
+    border: 2px solid #000;
+    display: flex; align-items: center; justify-content: center;
+}
+
+.nome-no-disco { font-size: 8px; color: white; text-align: center; }
+
+.spotify-isolado { position: fixed; top: 20px; right: 20px; width: 300px; z-index: 2000; }
+
+/* =========================================
+   7. POEMAS E TEXTOS
+   ========================================= */
+.poema-container {
+    display: flex; align-items: center; justify-content: center;
+    gap: 20px; margin-top: 40px;
+}
+
+.bloco-poema { display: none; }
+.bloco-poema.ativo { display: block; animation: fadeIn 0.5s; }
+
+.seta {
+    background: none; border: none;
+    font-size: 2.5rem; color: #ffce00; cursor: pointer;
+}
+
+/* =========================================
+   8. IMAGEM EM BARRA (MINHA GAROTINHA)
+   ========================================= */
+/* =========================================
+   IMAGEM EM BARRA (ADAPTÁVEL)
+   ========================================= */
+.minha-garotinha {
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    margin-top: 40px;
+    margin-bottom: 40px;
+    line-height: 0;
+    overflow: hidden;
+}
+
+.minha-garotinha img {
+    width: 100%;
+    /* ALTURA PARA PC: Fica como uma faixa de cinema */
+    height: 300px; 
+    object-fit: cover;
+    object-position: center 60%; /* Ajusta o foco nos olhos */
+    border-top: 3px solid #ffce00;
+    border-bottom: 3px solid #ffce00;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    transition: height 0.3s ease; /* Transição suave ao redimensionar */
+}
+
+/* AJUSTE PARA CELULAR (Telas menores que 600px) */
+@media (max-width: 600px) {
+    .minha-garotinha img {
+        /* ALTURA PARA CELULAR: Aumentamos para a foto aparecer melhor */
+        height: 200px; 
+        /* Se a foto for vertical e você quiser mostrar mais, pode aumentar para 250px */
+    }
+}
+
+/* =========================================
+   9. CONTADOR EM CORAÇÕES
+   ========================================= */
+.contador-container {
+    margin: 60px auto;
+    text-align: center;
+    padding-bottom: 50px;
+}
+
+.contador-container h3 {
+    color: #ffce00;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px #5e35b1;
+}
+
+#contador {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.tempo-box {
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%231a1a1a" stroke="%235e35b1" stroke-width="1.5"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>');
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    width: 110px; height: 110px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s;
+}
+
+.tempo-box:hover { transform: scale(1.1); filter: drop-shadow(0 0 8px #5e35b1); }
+
+.tempo-box span {
+    font-family: 'Courier New', monospace;
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #ffce00;
+    margin-top: -5px;
+}
+
+.tempo-box p {
+    margin: 0; font-size: 0.65rem;
+    text-transform: uppercase; color: #fff;
+}
+
+/* =========================================
+   10. ANIMAÇÕES E RESPONSIVIDADE
+   ========================================= */
+.rodando { animation: rodarVinil 3s linear infinite; }
+@keyframes rodarVinil { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+@media (max-width: 800px) {
+    .spotify-isolado { width: 180px; top: 10px; right: 10px; }
+    .vinil-isolado { top: auto; bottom: 20px; left: 10px; }
+    .disco-fundo { width: 80px; height: 80px; }
+    .minha-garotinha img { height: 150px; }
+}

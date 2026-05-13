@@ -1,0 +1,13 @@
+[build]
+  # O Netlify vai procurar o index.html aqui na raiz
+  publish = "."
+
+[status]
+  # Isso ajuda a evitar erros de carregamento de pastas
+  ignore_case = true
+
+[[redirects]]
+  # Caso você queira que qualquer erro 404 volte para a home
+  from = "/*"
+  to = "/index.html"
+  status = 200
